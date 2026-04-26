@@ -30,28 +30,28 @@ Public Sub UpdateFXDealStatuses()
             ' If the maturity date is before today, mark the deal as matured.
             If maturityDate < Date Then
                 ws.Cells(rowNumber, "H").Value = "Matured"
-                ws.Rows(rowNumber).Interior.Color = RGB(255, 199, 206) ' Light red
+                ws.Range("A" & rowNumber & ":H" & rowNumber).Interior.Color = RGB(255, 199, 206) ' Light red
             
             ' If the maturity date is today, mark the deal as due today.
             ElseIf maturityDate = Date Then
                 ws.Cells(rowNumber, "H").Value = "Due Today"
-                ws.Rows(rowNumber).Interior.Color = RGB(255, 192, 0) ' Orange
+                ws.Range("A" & rowNumber & ":H" & rowNumber).Interior.Color = RGB(255, 192, 0) ' Orange
             
             ' If the maturity date is within the next 7 days, mark it as due soon.
             ElseIf daysUntilMaturity <= 7 Then
                 ws.Cells(rowNumber, "H").Value = "Due Soon"
-                ws.Rows(rowNumber).Interior.Color = RGB(255, 255, 0) ' Yellow
+                ws.Range("A" & rowNumber & ":H" & rowNumber).Interior.Color = RGB(255, 255, 0) ' Yellow
             
-            ' Otherwise, mark the deal as normal and clear any row color.
+            ' Otherwise, mark the deal as normal and clear any color from columns A to H.
             Else
                 ws.Cells(rowNumber, "H").Value = "Normal"
-                ws.Rows(rowNumber).Interior.ColorIndex = xlNone
+                ws.Range("A" & rowNumber & ":H" & rowNumber).Interior.ColorIndex = xlNone
             End If
         Else
             ' If the maturity date is missing or not a valid date, leave the user
-            ' a clear status and remove any previous color from the row.
+            ' a clear status and remove any previous color from columns A to H.
             ws.Cells(rowNumber, "H").Value = "Invalid Maturity Date"
-            ws.Rows(rowNumber).Interior.ColorIndex = xlNone
+            ws.Range("A" & rowNumber & ":H" & rowNumber).Interior.ColorIndex = xlNone
         End If
     Next rowNumber
 End Sub
